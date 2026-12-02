@@ -1,0 +1,41 @@
+extends ../layout.pug
+block metadata
+    title Editar
+    link(rel="stylesheet", href="/gallery.css")
+    link(rel='stylesheet', href='/publicar.css')
+block content
+    main.gallery-container
+        div.gallery-item(data-id=publicacion.id)
+            div.carrusel-container
+                button.carrusel-btn.prev(type="button", data-idx=0) ❮
+                div.carrusel-imagenes
+                    each imagen, imgIdx in publicacion.imagenes
+                        div.carrusel-slide(class=(imgIdx === 0 ? 'active' : ''), data-img-id=imagen.id)
+                            img(src=imagen.src, alt=imagen.name)
+                button.carrusel-btn.next(type="button", data-idx=0) ❯
+
+            div.form-publicacion
+                h2 Editar publicación
+
+                form(action=`/publicacion/editar/${publicacion.id}`, method="POST")
+                    div.form.form-input
+                        label(for="titulo") Título
+                        input#titulo(type="text", name="titulo", value=publicacion.titulo, required)
+
+                    div
+                        label(for="descripcion") Descripción
+                    div
+                        textarea.gallery-description(name="descripcion", rows="4") #{publicacion.descripcion}
+
+                    div.form-etiqueta
+                        label(for="etiquetas") Etiquetas
+                    div.form-etiqueta
+                        input#form-etiqueta(
+                            type="text",
+                            name="etiquetas",
+                            value=(publicacion.etiquetas ? publicacion.etiquetas.join(', ') : ''),
+                            placeholder="ej: arte, pixelart, paisaje"
+                        )
+
+                    button.btn-submit(type="submit") Guardar cambios
+                    a.btn-submit(href="/galeria") Cancelar

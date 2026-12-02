@@ -51,6 +51,54 @@ export async function mostrarPublicacion(req, res) {
   }
 }
 
+export async function mostrarEditar(req, res) {
+  try {
+    const { id } = req.params;
+    const publicaciones = await Publicacion.findByPk(id, {
+      include: [
+        {
+          model: Imagen,
+          include: [{
+            model: Comentario,
+            include: [ Usuario ]
+          }]
+        },
+        {
+          model: Etiqueta,
+          as: 'Etiquetas',
+          through: { attributes: [] }
+        },
+        {
+          model: Usuario,
+          attributes: ['id_usuario', 'firstName', 'lastName']
+        },
+        {
+          model: Guardado, 
+          include: [Usuario, Coleccion]
+        }
+      ]
+    });
+
+    if (!req.session.usuario || publicaciones.id_usuario !== req.session.usuario.id) {
+      return res.status(403).send('Solo puedes editar tus publicaciónes');
+    }
+
+    const [publicacionProcesada] = await procesarPublicaciones([publicaciones]);
+    let colecciones = [];
+    if (req.session.usuario) {
+      colecciones = await Coleccion.findAll({
+        where: { id_usuario: req.session.usuario.id },
+        attributes: ['id_coleccion', 'nombre']
+      });
+    }
+
+    res.render('publicacion/editar', { publicacion: publicacionProcesada, colecciones: colecciones });
+  } catch (error) {
+    console.log(error)
+    res.status(500).send('Error al cargar la vista editar');
+  }
+}
+
 export async function cerrarComentarios(req, res) {
   try {
     const imagen = await Imagen.findByPk(req.params.idImagen);

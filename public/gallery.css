@@ -47,7 +47,7 @@ body {
 
 .carrusel-slide {
   display: none;              /* ocultar por defecto */
-  flex-direction: column;     /* imagen arriba, info abajo */
+  flex-direction: column; 
   background: #fff;
   position: relative;
 }

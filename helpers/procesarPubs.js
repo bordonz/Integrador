@@ -68,9 +68,11 @@ export async function procesarPublicaciones(publicaciones) {
                 }
             }
             console.log('Etiquetas crudas:', pub.Etiquetas);
+            console.log(`Pub ${pub.id_publicacion} -> guardados:`, guardados);
             
             publicacionesProcesadas.push({
                 id: pub.id_publicacion,
+                id_guardado: pub.dataValues.id_guardado,
                 titulo: pub.titulo,
                 descripcion: pub.descripcion,
                 imagenes: imagenesProcesadas,

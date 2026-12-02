@@ -5,6 +5,7 @@ import { Usuario } from '../model/Usuario.js';
 import { Valoracion } from '../model/Valoracion.js';
 import { Etiqueta } from '../model/Etiqueta.js';
 import sequelize  from '../db/config.js';
+import { tr } from 'zod/locales';
 
 export async function subirPublicacion(req, res) {
     try {
@@ -16,7 +17,7 @@ export async function subirPublicacion(req, res) {
             id_usuario: req.session.usuario.id
         });
 
-    const imagenes = req.body.imgs;
+        const imagenes = req.body.imgs;
     
         for(const img of imagenes) {
             if (!img?.src) {
@@ -58,6 +59,53 @@ export async function subirPublicacion(req, res) {
     }
 }
 
+//TODO: TESTEAR LAS ETIQUETAS Y LUEGO ARREGLAR EL CSS
+export async function editarPublicacion(req, res) {
+    try {
+        const usuarioId = req.session?.usuario?.id;
+        if (!usuarioId) {
+            return res.status(401).send('Sesión no iniciada');
+        }
+
+        const pub = await Publicacion.findByPk(req.params.id);
+        
+        if (!pub) {
+            return res.status(404).send('Publicación no encontrada');
+        }
+
+        if (pub.id_usuario !== usuarioId) {
+            return res.status(403).send('No tienes permiso para editar esta publicación');
+        }
+
+        await pub.update({
+            titulo: req.body.titulo,
+            descripcion: req.body.descripcion
+        });
+
+        const etiquetasRaw = req.body.etiquetas;
+        const etiquetasTexto = Array.isArray(etiquetasRaw) ? etiquetasRaw.join(',') : (etiquetasRaw ?? '');
+
+        const nombresEtiquetas = [...new Set(
+            etiquetasTexto
+                .split(',')
+                .map(tag => tag.trim().toLowerCase())
+                .filter(tag => tag.length > 0)
+        )];
+
+        const instanciasEtiquetas = [];
+        for (const nombre of nombresEtiquetas) {
+            const [etiqueta] = await Etiqueta.findOrCreate({ where: { etiqueta: nombre } });
+            instanciasEtiquetas.push(etiqueta);
+        }
+
+        await pub.setEtiquetas(instanciasEtiquetas);
+        res.redirect('/galeria')
+
+    } catch(error) {
+        console.error("Error al editar publicación:", error)
+        res.status(500).send("Error al editar la publicación");
+    }
+}
 
 export async function subirComentario(req, res) {
     try {
