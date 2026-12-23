@@ -58,7 +58,9 @@ fileInput.addEventListener('change', (e) => {
     reader.onload = () => {
       const imagen = {
         src: reader.result,
-        name: file.name
+        name: file.name,
+        licencia: null,
+        marcaAgua: ''
       }
 
       arregloImgs.push(imagen)
@@ -69,18 +71,55 @@ fileInput.addEventListener('change', (e) => {
       // textArea.name = `imgsBase64-${i}`
       // contenedorImgs.appendChild(textArea);
 
-      createImgPreview(reader.result);   
+      createImgPreview(reader.result, imagen);   
     };
     reader.readAsDataURL(file);
   }
 });
 
-function createImgPreview(value) {
+function createImgPreview(value, imagen) {
   const imgPreview = document.createElement('img');
   imgPreview.src = value;
-  imgPreview.style.width = '300px';
-  console.log('Preview generado:', imgPreview); // debug
-  contenedorPreviews.appendChild(imgPreview);  
+  imgPreview.style.width = '450px';
+
+  const card = document.createElement('div');
+  card.className = 'preview-card';
+  
+  const btnCopy = document.createElement('button');
+  btnCopy.type = 'button';
+  btnCopy.textContent = 'Con copyright';
+
+  const btnSinCopy = document.createElement('button');
+  btnSinCopy.type = 'button';
+  btnSinCopy.textContent = 'Sin copyright';
+
+  const inputCopy = document.createElement('input');
+  inputCopy.type = 'text';
+  inputCopy.placeholder = 'Marca de agua';
+  inputCopy.disabled = true;
+
+  btnCopy.addEventListener('click', () => {
+    inputCopy.disabled = false;
+    if (imagen) {
+      imagen.licencia = 'con_copyright'
+    }
+  });
+
+  btnSinCopy.addEventListener('click', () => {
+    inputCopy.value = '';
+    inputCopy.disabled = true;
+    if (imagen) {
+      imagen.licencia = 'sin_copyright';
+      imagen.marcaAgua = '';
+    }
+  });
+
+  inputCopy.addEventListener('input', () => {
+    if (imagen) imagen.marcaAgua = inputCopy.value;
+  });
+  
+  card.append(imgPreview, btnCopy, btnSinCopy, inputCopy)
+  contenedorPreviews.appendChild(card);
 }
 
 function validarFile(file) {
