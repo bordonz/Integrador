@@ -1,0 +1,68 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Centra la caja del chat en la pantalla */
+.contenedor {
+    max-width: 700px;
+    width: 92%;
+    margin: 2rem auto;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+    padding: 1rem 1.25rem;
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+/* Lista de mensajes en columna */
+.chat-mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem;
+    min-height: 320px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: #f3f4f6;
+}
+
+/* Base común para ambas burbujas */
+.mensaje-propio,
+.mensaje-autor {
+    max-width: 72%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 14px;
+    word-wrap: break-word;
+}
+
+/* Mensajes del usuario actual -> a la derecha */
+.mensaje-propio {
+    align-self: flex-end;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+/* Mensajes del autor -> a la izquierda */
+.mensaje-autor {
+    align-self: flex-start;
+    background-color: #e5e7eb;
+    color: #111827;
+    border-bottom-left-radius: 4px;
+}
+
+.mensaje {
+    margin: 0;
+    line-height: 1.4;
+}

@@ -1,0 +1,56 @@
+/* Contenedor del índice de chats */
+.contenedor h1 {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    font-size: 1.25rem;
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.chats {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.chats > p {
+    margin: 0;
+    padding: 1.5rem 1.25rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* Cada fila de conversación */
+.chat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.95rem 1.25rem;
+    text-decoration: none;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.15s ease;
+}
+
+.chat-item:last-child {
+    border-bottom: none;
+}
+
+.chat-item:hover {
+    background-color: #f3f4f6;
+}
+
+.chat-item strong {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.chat-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #4b5563;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

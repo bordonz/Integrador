@@ -467,3 +467,23 @@ body {
   top: 12%;
   background-color: white;
 }
+
+.copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+}
+
+.copy p {
+  margin: 0;
+  font-weight: 600;
+}
