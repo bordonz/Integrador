@@ -1,0 +1,53 @@
+extends ../layout.pug
+block metadata
+    title Mensajes
+    link(rel='stylesheet', href='/chatsIndice.css')
+block content
+    .contenedor
+        h1 Chats
+        .chats 
+            if chats.length === 0
+                p Aun no tienes chats
+            else
+                each chat in chats
+                    a.chat-item(href=`/publicacion/chat/${chat.id_usuario}/${encodeURIComponent(chat.nombre)}`)
+                        strong= chat.nombre
+                        p= chat.ultimo_mensaje
+
+    script.
+        (async() => {
+            const lista = document.getElementById('lista-chats')
+            try {
+                const res = await fetch('/publicacion/chatsIndice')
+                if(!res.ok) {
+                    throw new Error('No se pudieron cargar los chats')
+                }
+
+                const data = await res.json()
+                const chats = data.chats ?? []
+
+                if(chats.length === 0) {
+                    const sinChats = document.createElement('p')
+                    sinChats.textContent = 'No tenes chats todavia'
+                    lista.appendChild(sinChats)
+                    return
+                }
+
+                for(const chat of chats) {
+                    const enlace = document.createElement('a')
+                    enlace.classList.add(chat-item)
+                    enlace.href = `/publicacion/chat/${chat.id_usuario}/${encodeURIComponent(chat.nombre)}`
+                    
+                    const titulo = createElement('h1')
+                    titulo.textContent = chat.nombre
+
+                    const ultimo = createElement('p')
+                    ultimo.textContent = chat.ultimo_mensaje ?? ''
+
+                    enlace.append(titulo, ultimo)
+                    lista.appendChild(enlace)
+                }   
+            } catch(error) {
+                console.log(error)
+            }
+        })

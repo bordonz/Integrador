@@ -1,0 +1,68 @@
+extends ../layout.pug
+block metadata
+    title Mensajes
+    link(rel='stylesheet', href='/chat.css')
+block content
+    .contenedor
+        .header
+            h2= nombreInterlocutor
+        .chat-mensajes#chatMensajes(data-id-usuario=idUsuario, data-id-destinatario=idOtroUsuario)
+            each msg in mensajes
+                if Number(msg.remitente_id) === Number(idUsuario)
+                    .mensaje-propio
+                        p.mensaje= msg.contenido
+                else
+                    .mensaje-autor
+                        p.mensaje= msg.contenido
+        form#form-mensaje(action="/publicacion/enviar", method="POST")
+            input#input-mensaje(type="text", name="contenido", placeholder="Escribir...")
+            button(type="submit") Enviar
+    
+    script.
+        const form = document.getElementById('form-mensaje');
+        const input = document.getElementById('input-mensaje');
+        const mensajes = document.getElementById('chatMensajes');
+
+        const destinatarioId = Number(mensajes.dataset.idDestinatario);
+
+        form.addEventListener('submit', async (e) =>{
+            e.preventDefault();
+
+            const contenido = input.value.trim();
+            if (!contenido || !destinatarioId) return;
+
+            input.disabled = true;
+
+            try {
+                const res = await fetch('/publicacion/enviar', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        destinatario_id: destinatarioId,
+                        contenido
+                    })
+                })
+
+                if(!res.ok) {
+                    throw new Error('No se pudo enviar el mensaje');
+                }
+
+                const data = await res.json();
+                const burbuja = document.createElement('div');
+                burbuja.classList.add('mensaje-propio');
+
+                const texto = document.createElement('p');
+                texto.classList.add('mensaje');
+                texto.textContent = data.mensaje.contenido;
+
+                burbuja.appendChild(texto);
+                mensajes.appendChild(burbuja);
+
+                input.value = '';
+            } catch(err) {
+                console.error(err);
+            } finally {
+                input.disabled = false;
+                input.focus();
+            }
+        });

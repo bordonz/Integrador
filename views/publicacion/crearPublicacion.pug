@@ -3,7 +3,6 @@ block metadata
     title Subir Publicacion
     link(rel='stylesheet', href='/publicar.css')
 block content
-  div#imgsPreview
   form(action="/publicacion/crearPublicacion" method="post" class="form-publicacion")
     div.titulo-izq
       button(type="button")
@@ -20,6 +19,7 @@ block content
       label(for="img") Seleccionar imágenes
       input(type="file" name="img" id="img" multiple)
       p Formatos: JPG, PNG, WebP • Max 10mb
+    div#imgsPreview
     div#imgsBase64
     div(class="form-group")
       label(for="titulo") Título

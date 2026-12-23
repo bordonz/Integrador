@@ -7,6 +7,9 @@ main.gallery-container
             each imagen, imgIdx in publicacion.imagenes
               div.carrusel-slide(class=(imgIdx === 0 ? 'active' : ''), data-img-id=imagen.id)
                 img(src=imagen.src, alt=imagen.name)
+                if imagen.copyright && imagen.copyright.descripcion
+                  div.copy
+                    p #{imagen.copyright.descripcion} 
                 div.promedio-wrapper
                   if imagen.promedio
                     p
@@ -20,7 +23,9 @@ main.gallery-container
                       | Sin valoraciones
                 div.gallery-info
                   form.valoracion-form(action=`/editar/${publicacion.id}`, method="GET")
-                    button(type="submit", title="Editar")
+                    button(type="submit", title="Editar") Editar
+                  form.valoracion-form(action=`/publicacion/MostrarMensajeria/${publicacion.id_usuario}/${publicacion.autor}`, method="GET")
+                    button(type="submit", title="Chat") Chat
                   h2.gallery-title #{publicacion.titulo}
                   p.gallery-description #{publicacion.descripcion}
                   p.gallery-autor 
