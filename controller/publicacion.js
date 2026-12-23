@@ -6,6 +6,7 @@ import { Valoracion } from '../model/Valoracion.js';
 import { Etiqueta } from '../model/Etiqueta.js';
 import sequelize  from '../db/config.js';
 import { tr } from 'zod/locales';
+import { Copyright } from '../model/Copyright.js';
 
 export async function subirPublicacion(req, res) {
     try {
@@ -35,7 +36,15 @@ export async function subirPublicacion(req, res) {
                 id_publicacion: pub.id_publicacion,
                 metadata: arregloBase64[0]
             };
-            await Imagen.crearImagen(imagenCreada);
+            const nuevaImagen = await Imagen.crearImagen(imagenCreada);
+
+            if(img.licencia === 'con_copyright') {
+                const copy = {
+                    id_imagen: nuevaImagen.id_imagen,
+                    descripcion: img.marcaAgua?.trim() || null
+                }
+                await Copyright.crearCopyright(copy);
+            }
 
         } 
 

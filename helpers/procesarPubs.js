@@ -6,6 +6,7 @@ import { Valoracion } from '../model/Valoracion.js';
 import { Etiqueta } from '../model/Etiqueta.js';
 import sequelize  from '../db/config.js';
 import { Coleccion } from '../model/Coleccion.js';
+import { Copyright } from '../model/Copyright.js';
 
 export async function procesarPublicaciones(publicaciones) {
     try {
@@ -53,6 +54,13 @@ export async function procesarPublicaciones(publicaciones) {
                         fecha: c.createdAt ? c.createdAt.toLocaleDateString() : ''
                     }));
 
+                    const copyrightData = imagen.Copyright
+                    ? {
+                        id: imagen.Copyright.id_copyright,
+                        descripcion: imagen.Copyright.descripcion,
+                    }
+                    : null;
+
                     imagenesProcesadas.push({
                         id: imagen.id_imagen,
                         name: imagen.nombre,
@@ -60,7 +68,8 @@ export async function procesarPublicaciones(publicaciones) {
                         descripcion: imagen.descripcion || '',
                         comentarios: comentarios,
                         promedio: imagen.dataValues.promedio || null,
-                        estado: imagen.estado
+                        estado: imagen.estado,
+                        copyright: copyrightData
                     });
                     //console.log('Primera publicación:', JSON.stringify(imagenesProcesadas[0].estado, null, 2));
                 } else {

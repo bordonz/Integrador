@@ -9,6 +9,7 @@ import { procesarPublicaciones } from '../helpers/procesarPubs.js';
 import { Denuncia } from '../model/Denuncia.js';
 import { Guardado } from '../model/Guardado.js';
 import { Coleccion } from '../model/Coleccion.js';
+import { Copyright } from '../model/Copyright.js';
 
 export async function mostrarPublicacion(req, res) {
   try {
@@ -16,10 +17,13 @@ export async function mostrarPublicacion(req, res) {
       include: [
         {
           model: Imagen,
-          include: [{
-            model: Comentario,
-            include: [ Usuario ]
-          }]
+          include: [
+            { model: Copyright },
+            {
+              model: Comentario,
+              include: [ Usuario ]
+            }
+          ]
         },
         {
           model: Etiqueta,

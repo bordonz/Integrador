@@ -24,7 +24,7 @@ export async function crearNuevoUsuario(req, res) {
         password: password,
         })
 
-        if(validacion.succes === false) {
+        if(validacion.success === false) {
             const errorFirstName = validacion.errors.firstName;
             const errorLastName = validacion.errors.lastName;
             const errorEmail = validacion.errors.email;
