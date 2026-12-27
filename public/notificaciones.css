@@ -1,0 +1,97 @@
+.contenedor {
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.contenedor h1 {
+    margin-bottom: 1.25rem;
+    font-size: 1.6rem;
+}
+
+h1 {
+    color: white;
+}
+
+.notificacion {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.notificacion.no-leida {
+    background-color: #f0f7ff;
+    border-color: #93c5fd;
+    border-left: 4px solid #2563eb;
+}
+
+.notificacion.leida {
+    opacity: 0.78;
+}
+
+.notificacion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.notificacion-texto {
+    margin: 0 0 0.25rem;
+    color: #0f172a;
+    line-height: 1.35;
+}
+
+.notificacion-fecha {
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.notificacion-imagen {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f1f5f9;
+}
+
+.notificacion-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.notificacion-form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.btn-leida {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-color: #4455cc;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-leida:hover {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+.notificacion.leida .btn-leida {
+    opacity: 0.55;
+}

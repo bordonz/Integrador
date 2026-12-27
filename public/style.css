@@ -129,3 +129,16 @@ nav li a {
   stroke: currentColor;
   stroke-width: 0.7px;
 }
+
+.nav-botones button{
+  background-color: #4455cc;
+  color: white;
+  padding: 10px 15px 10px 15px;
+  border: none;
+  border-radius: 8px;
+}
+
+.nav-botones button:hover {
+  background-color: #071324;
+  cursor: pointer;
+}

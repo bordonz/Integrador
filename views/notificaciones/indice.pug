@@ -1,0 +1,32 @@
+extends ../layout.pug
+block metadata
+    title Notificaciones
+    link(rel='stylesheet', href='/notificaciones.css')
+block content
+    .contenedor
+        h1 Notificaciones
+        if notificaciones.length === 0
+            p Aun no tienes notificaciones
+        else
+            each notificacion in notificaciones
+                - const actor = notificacion.Usuario ? `${notificacion.Usuario.firstName} ${notificacion.Usuario.lastName}` : 'Un usuario'
+                - const descripcion = { comentario: 'comento tu imagen', valoracion: 'valoro tu imagen', interes: 'se intereso en tu imagen', seguidor: 'comenzo a seguirte'}
+                - const tipo = descripcion[notificacion.tipo] || 'realizo una accion'
+
+                .notificacion(class=notificacion.leido ? 'leida' : 'no-leida')
+                    .notificacion-info
+                        p.notificacion.texto
+                            strong= actor
+                            |  #{tipo}
+                        small.notificacion-fecha= notificacion.fecha
+                    if notificacion.imgSrc
+                        .notificacion-imagen
+                            img(src=notificacion.imgSrc)
+                    form.notificacion-form(action="/notificaciones/leida", method="POST")
+                        input(type="hidden", name="id_notificacion", value=notificacion.id_notificacion)
+                        button.btn-leida(type="submit")
+                            svg(xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-all" viewBox="0 0 16 16")
+                                path(d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z")
+                            | Leido
+                        
+                    
