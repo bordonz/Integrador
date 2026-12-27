@@ -12,6 +12,7 @@ import imagenRouter from './routes/imagen.js';
 import buscadorRouter from './routes/buscador.js';
 import denunciaRouter from './routes/denuncia.js';
 import guardadoRouter from './routes/guardado.js';
+import notificacionesRouter from './routes/notificaciones.js';
 
 import { optionalAuth } from './middleware/authOpcional.js';
 import { crearNuevoUsuario } from './controller/usuario.js';
@@ -65,6 +66,8 @@ app.use('/buscar', buscadorRouter);
 app.use('/denuncia', denunciaRouter);
 
 app.use('/guardados', guardadoRouter);
+
+app.use('/notificaciones', notificacionesRouter);
 
 // CONEXION A BD
 connectDatabase()
