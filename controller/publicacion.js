@@ -7,6 +7,7 @@ import { Etiqueta } from '../model/Etiqueta.js';
 import sequelize  from '../db/config.js';
 import { tr } from 'zod/locales';
 import { Copyright } from '../model/Copyright.js';
+import { crearNotificacion } from './notificaciones.js';
 
 export async function subirPublicacion(req, res) {
     try {
@@ -118,14 +119,33 @@ export async function editarPublicacion(req, res) {
 
 export async function subirComentario(req, res) {
     try {
-    //TODO: const sin uso
+        const idImagen = req.params.idImagen
+        const idUsuario = req.session.usuario.id
+        
+        const imagen = await Imagen.findByPk(idImagen, {
+            include: [{
+                model: Publicacion,
+                attributes: ['id_publicacion', 'id_usuario']
+            }]
+        })
+
+        if(!imagen || !imagen.Publicacion) {
+            return res.status(404).send('Imagen no encontrada');
+        }
+
         const com = await Comentario.subirComentario({
             descripcion: req.body.descripcion,
             estado: "Sin denuncias",
-            id_imagen: req.params.idImagen,
-            id_usuario: req.session.usuario.id
+            id_imagen: idImagen,
+            id_usuario: idUsuario
         });
 
+        await crearNotificacion({
+            id_usuario: imagen.Publicacion.id_usuario,
+            id_actor: idUsuario,
+            tipo: 'comentario',
+            id_imagen: idImagen
+        })
         res.redirect('/galeria');
     }catch(error) {
         console.error(error);

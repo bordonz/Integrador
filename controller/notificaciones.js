@@ -53,11 +53,16 @@ export async function crearNotificacion({
         return null;
     }
 
+    const imagenId =
+        id_imagen === null || id_imagen === undefined || id_imagen === ''
+            ? null
+            : Number(id_imagen);
+
     return await Notificaciones.create({
         id_usuario: Number(id_usuario),
         id_actor: Number(id_actor),
         tipo,
-        id_imagen: Number(id_imagen),
+        id_imagen: Number.isNaN(imagenId) ? null : imagenId,
         leido: false
     });
 }

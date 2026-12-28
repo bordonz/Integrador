@@ -1,12 +1,14 @@
 import { Op, where } from "sequelize";
 import { Usuario } from "../model/Usuario.js";
 import { Mensaje } from "../model/Mensaje.js";
+import { crearNotificacion } from "./notificaciones.js";
 
 export async function MostrarMensajeria(req, res) {
     try {
         const idAutor = Number(req.params.id_usuario);
         const autor = req.params.autor;
         const idUsuario = Number(req.session.usuario.id);
+        const idImagen = req.query.id_imagen
 
         if (!idUsuario) {
             return res.status(401).send('Sesión no iniciada');
@@ -29,6 +31,13 @@ export async function MostrarMensajeria(req, res) {
                 contenido: "Me interesa"
             });
             mensajes.push(mensajeInicial);
+
+            await crearNotificacion({
+                id_usuario: idAutor,
+                id_actor: idUsuario,
+                tipo: 'interes',
+                id_imagen: idImagen
+            })
         }
 
         const usuario = await Usuario.findByPk(idUsuario, {

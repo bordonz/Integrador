@@ -13,6 +13,8 @@ router.get('/Subir', (req, res) => {
 
 router.get('/MostrarMensajeria/:id_usuario/:autor', MostrarMensajeria)
 
+router.get('/chat/:id_usuario/:autor', MostrarMensajeria);
+
 router.get('/chatsIndice', chatsIndice)
 
 router.post('/Enviar', Enviar)

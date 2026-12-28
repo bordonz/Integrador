@@ -1,11 +1,16 @@
 import { Seguir } from "../model/Seguir.js";
 import { Usuario } from "../model/Usuario.js";
 import { Publicacion } from "../model/Publicacion.js";
+import { crearNotificacion } from "./notificaciones.js";
 
 export async function seguirUsuario(req, res) {
   try {
     const idSeguidor = req.session.usuario.id; // el logueado
     const idSeguido = parseInt(req.params.id, 10);
+
+    if(!idSeguidor) {
+        return res.status(401).send('Sesion no iniciada')
+    }
 
     if (isNaN(idSeguido)) {
       return res.status(400).send("ID inválido");
@@ -22,6 +27,12 @@ export async function seguirUsuario(req, res) {
 
     if (!existe) {
       await Seguir.create({ id_seguidor: idSeguidor, id_seguido: idSeguido });
+      await crearNotificacion({
+        id_usuario: idSeguido,
+        id_actor: idSeguidor,
+        tipo: 'seguimiento',
+        id_imagen: null
+      })
     }
 
     //usuario seguido

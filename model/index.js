@@ -10,6 +10,8 @@ import { Seguir } from "./Seguir.js";
 import { Guardado } from "./Guardado.js";
 import { Coleccion } from "./Coleccion.js";
 import { Copyright } from "./Copyright.js";
+import { safeDecodeAsync } from "zod";
+import { Notificaciones } from "./Notificaciones.js";
 
 let associationsInitialized = false;
 
@@ -80,6 +82,13 @@ export function initializeAssociations() {
   // Copyright 1,1 Imagen
   Imagen.hasOne(Copyright, { foreignKey: 'id_imagen' });
   Copyright.belongsTo(Imagen, { foreignKey: 'id_imagen' });
+
+  //Notificaciones
+  Notificaciones.belongsTo(Usuario, { foreignKey: 'id_actor' })
+
+  //Notificaciones e Imagen
+  Imagen.hasMany(Notificaciones, { foreignKey: 'id_imagen' })
+  Notificaciones.belongsTo(Imagen, { foreignKey: 'id_imagen' });
   associationsInitialized = true;
 }
 

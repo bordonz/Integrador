@@ -25,6 +25,7 @@ main.gallery-container
                   form.valoracion-form(action=`/editar/${publicacion.id}`, method="GET")
                     button(type="submit", title="Editar") Editar
                   form.valoracion-form(action=`/publicacion/MostrarMensajeria/${publicacion.id_usuario}/${publicacion.autor}`, method="GET")
+                    input(type="hidden", name="id_imagen", value=imagen.id)
                     button(type="submit", title="Chat") Chat
                   h2.gallery-title #{publicacion.titulo}
                   p.gallery-description #{publicacion.descripcion}

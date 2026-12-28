@@ -10,7 +10,7 @@ block content
         else
             each notificacion in notificaciones
                 - const actor = notificacion.Usuario ? `${notificacion.Usuario.firstName} ${notificacion.Usuario.lastName}` : 'Un usuario'
-                - const descripcion = { comentario: 'comento tu imagen', valoracion: 'valoro tu imagen', interes: 'se intereso en tu imagen', seguidor: 'comenzo a seguirte'}
+                - const descripcion = { comentario: 'comento tu imagen', valoracion: 'valoro tu imagen', interes: 'se intereso en tu imagen', seguimiento: 'comenzo a seguirte'}
                 - const tipo = descripcion[notificacion.tipo] || 'realizo una accion'
 
                 .notificacion(class=notificacion.leido ? 'leida' : 'no-leida')
